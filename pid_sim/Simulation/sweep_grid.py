@@ -11,18 +11,22 @@ Axes accept a single value, a comma-separated list, or a range written as
 
 Examples:
     # Full payload/fill grid at the default valve, using all CPUs
-    python3 sweep_grid.py --runs 1 --csv payload_fill.csv
+    python3 sweep_grid.py --runs 10 --csv payload_fill.csv
 
     # Limit to four worker processes
     python3 sweep_grid.py --runs 2 --jobs 4 --csv payload_fill.csv
 
-    # A valve-diameter sweep at the nominal 14 lb / 5.833 m/s point
-    python3 sweep_grid.py --payload-lb 14 --ascent-mps 5.833 \
-        --valve-mm 10:30:1 --runs 3 --csv valve_sweep.csv
+    # A valve-diameter sweep at the nominal 14 lb / 5.8 m/s point
+    python3 sweep_grid.py --payload-lb 14 --ascent-mps 5.8 \
+        --valve-mm 16:40:2 --runs 3 --csv valve_sweep.csv
+
+    # Controller deadband sweep at the default 32 mm valve
+    python3 sweep_grid.py --payload-lb 14 --ascent-mps 5.8 --valve-mm 32 \
+        --deadband 200:1600:200 --runs 3 --csv deadband_sweep.csv
 
     # A small 2-D valve/payload map at one fill rate
-    python3 sweep_grid.py --payload-lb 10:16:1 --ascent-mps 5.833 \
-        --valve-mm 14,18,22,26,30 --runs 1 --csv valve_payload.csv
+    python3 sweep_grid.py --payload-lb 10:16:1 --ascent-mps 5.8 \
+        --valve-mm 16,20,24,28,32,36 --runs 1 --csv valve_payload.csv
 """
 
 import argparse
@@ -261,7 +265,7 @@ def main():
                   "h2_km", "h3_km", "h3_min_km", "h3_max_km", "vent_s",
                   "burst"]
     with open(args.csv, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

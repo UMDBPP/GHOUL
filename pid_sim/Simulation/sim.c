@@ -1,5 +1,6 @@
 #include <limits.h>
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -67,38 +68,51 @@
 
 /* Latex pressure-volume model.
  *
- * A latex balloon has a roughly constant elastic superpressure over most of
- * its useful inflation range.  As it approaches burst the rubber tension
- * rises steeply.  This model uses a plateau plus a term that grows toward
- * the burst volume:
+ * A thin-walled spherical latex envelope is modelled as an incompressible
+ * Mooney-Rivlin membrane.  With stretch ratio lambda = (V / V_uninflated)^(1/3),
+ * initial radius R0 and initial wall thickness H0, the elastic superpressure is
  *
- *   p_super(V) = P_PLATEAU + P_BURST_RISE * (V / V_BURST)^EXP
+ *   p_super(lambda) = 4 (H0 / R0) *
+ *       [ C1 (lambda^-1 - lambda^-7) + C2 (lambda - lambda^-5) ]
  *
- * This is a simplification of the real Mooney-Rivlin rubber curve, but it
- * captures the two features that matter for venting:
- *   1. the internal pressure is always a little above ambient, and
- *   2. a balloon that is closer to burst has a higher pressure and therefore
- *      vents helium faster for the same valve opening.
+ * The neo-Hookean term (C1) peaks early, at lambda = 7^(1/6) ~ 1.38, and
+ * then falls as the envelope becomes larger and thinner.  The small C2 term
+ * represents the second Mooney-Rivlin invariant and leaves the pressure
+ * lower at burst than at the early peak for the TX 1600 stretch range.  The
+ * envelope is regarded as unstretched below its uninflated volume, where the
+ * superpressure is zero.
+ *
+ * R0 is the equivalent uninflated spherical radius, and H0 follows from the
+ * measured envelope mass (BALLOON_MASS_KG) and the density of natural latex:
+ *
+ *   H0 = BALLOON_MASS_KG / (LATEX_DENSITY_KG_M3 * 4 pi R0^2)
+ *
+ * The Mooney-Rivlin constants are effective calibration values for this
+ * simplified membrane model.  With the geometric factor 4 and H0/R0 they set
+ * the early peak superpressure (about 550 Pa for the default TX 1600 values);
+ * over the float regime the superpressure is approximately 240-255 Pa.
  */
-#define SUPERPRESSURE_PLATEAU_PA 500.0
-#define SUPERPRESSURE_BURST_RISE_PA 5000.0
-#define SUPERPRESSURE_EXPONENT 4.0
+#define LATEX_DENSITY_KG_M3 950.0
+#define BALLOON_UNINFLATED_RADIUS_M 0.50
+#define LATEX_MOONEY_RIVLIN_C1_PA 200000.0
+#define LATEX_MOONEY_RIVLIN_C2_PA 4000.0
 /* Burst diameter 31.8 ft = 9.693 m -> (4/3) pi r^3 = 476.8 m^3. */
 #define BALLOON_BURST_VOLUME_M3 476.7875
 
 /* Vent valve.
  *
  * VENT_VALVE_DIAMETER_M is the *effective* inside diameter of the vent path,
- * not necessarily the raw balloon neck.  The TX 1600 neck is 30 mm, but even
- * with 0.5 s vent pulses a 30 mm throat removes helium too quickly near
- * float and the balloon settles below the 23 km setpoint.  A 20 mm effective
- * throat keeps the 14 lb TX 1600 near target.  Calibrate this against real
- * vent-flight data for a different valve or controller.
+ * not necessarily the raw balloon neck.  With the Mooney-Rivlin envelope the
+ * superpressure at float is lower than in the earlier plateau model, so more
+ * flow area is needed to remove the same lift.  A 32 mm effective throat,
+ * combined with VENT_VALVE_CD = 0.70, centres the 14 lb TX 1600 near the
+ * 23 km setpoint.  Calibrate this against real vent-flight data for a
+ * different valve or controller.
  *
  * VENT_VALVE_CD folds in the discharge coefficient and flow losses; the
  * effective flow area is VENT_VALVE_CD * pi * (d/2)^2.
  */
-#define VENT_VALVE_DIAMETER_M 0.020
+#define VENT_VALVE_DIAMETER_M 0.032
 #define VENT_VALVE_CD 0.70
 #define VENT_VALVE_AREA_M2                                                     \
   (PI * (VENT_VALVE_DIAMETER_M / 2.0) * (VENT_VALVE_DIAMETER_M / 2.0))
@@ -298,9 +312,23 @@ static double Balloon_DragCoefficient(double velocity, double volume,
 
 /* Elastic pressure inside the latex envelope at volume V. */
 static double Balloon_Superpressure(double V) {
-  double x = V / BALLOON_BURST_VOLUME_M3;
-  return SUPERPRESSURE_PLATEAU_PA +
-         SUPERPRESSURE_BURST_RISE_PA * pow(x, SUPERPRESSURE_EXPONENT);
+  const double R0 = BALLOON_UNINFLATED_RADIUS_M;
+  const double V0 = (4.0 / 3.0) * PI * R0 * R0 * R0;
+  const double H0 =
+      BALLOON_MASS_KG / (LATEX_DENSITY_KG_M3 * 4.0 * PI * R0 * R0);
+  double lambda;
+  double inv_lambda;
+
+  if (V <= V0)
+    return 0.0;
+
+  lambda = cbrt(V / V0);
+  inv_lambda = 1.0 / lambda;
+  return 4.0 * (H0 / R0) *
+         (LATEX_MOONEY_RIVLIN_C1_PA *
+              (inv_lambda - pow(inv_lambda, 7.0)) +
+          LATEX_MOONEY_RIVLIN_C2_PA *
+              (lambda - pow(inv_lambda, 5.0)));
 }
 
 /* Helium volume at a given mass, ambient pressure and temperature.
@@ -334,15 +362,18 @@ static double Balloon_Volume(double mass_he, double temperature,
 /* Compressible orifice flow through the vent.
  *
  * For small pressure ratios the flow is subsonic; when the internal pressure
- * is more than about 1.9x ambient the throat is choked.  Both cases are
- * handled so the model still behaves sensibly if the balloon gets close to
- * burst at high altitude.
+ * is more than ((GAMMA_HE+1)/2)^(GAMMA_HE/(GAMMA_HE-1)) ~ 2.05x ambient
+ * (critical pressure ratio ~ 0.488 for helium), the throat is choked.  Both
+ * cases are handled so the model still behaves sensibly if the balloon gets
+ * close to burst at high altitude.
  */
 static double Vent_MassFlow(double mass_he, double V, double p_super,
                             double ambient_pressure, double temperature) {
   double p_internal = ambient_pressure + p_super;
   double pressure_ratio;
   double rho_he;
+  double critical_pressure_ratio =
+      pow(2.0 / (GAMMA_HE + 1.0), GAMMA_HE / (GAMMA_HE - 1.0));
 
   if (V <= 0.0 || mass_he <= 0.0 || p_internal <= ambient_pressure)
     return 0.0;
@@ -350,7 +381,7 @@ static double Vent_MassFlow(double mass_he, double V, double p_super,
   pressure_ratio = ambient_pressure / p_internal;
   rho_he = mass_he / V;
 
-  if (pressure_ratio <= 0.5283) {
+  if (pressure_ratio <= critical_pressure_ratio) {
     /* Choked flow */
     return VENT_VALVE_CD * VENT_VALVE_AREA_M2 * p_internal *
            sqrt(GAMMA_HE / (R_HE * temperature)) *
@@ -415,18 +446,45 @@ static double Balloon_HeliumMassForAscentRate(double target_velocity) {
   return 0.5 * (lo + hi);
 }
 
+/* Deterministic, portable PRNG (SplitMix64).
+ *
+ * The C library rand() sequence is implementation-defined, so the same seed
+ * does not give the same run on macOS/BSD and glibc.  This generator uses
+ * only 64-bit integer arithmetic and gives identical sequences everywhere.
+ */
+static uint64_t rng_state = 0;
+
+static uint64_t Rng_Next64(void) {
+  uint64_t z;
+  rng_state += 0x9E3779B97F4A7C15ULL;
+  z = rng_state;
+  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
+  z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+  return z ^ (z >> 31);
+}
+
+static void Rng_Seed(uint64_t seed) { rng_state = seed; }
+
+static double Rng_Uniform01(void) {
+  return (double)(Rng_Next64() >> 11) * (1.0 / 9007199254740992.0);
+}
+
+static double Rng_Uniform(double lo, double hi) {
+  return lo + (hi - lo) * Rng_Uniform01();
+}
+
+static int Rng_RangeInt(int lo, int hi) {
+  uint32_t span = (uint32_t)(hi - lo + 1);
+  return lo + (int)((uint32_t)(Rng_Next64() >> 32) % span);
+}
+
 /* Random wind field.  A new target is chosen every 30-300 s and the actual
  * wind relaxes toward it.  This gives coherent updrafts/downdrafts that last
  * long enough to matter, unlike white noise added every second. */
 static void Wind_Update(double dt) {
   if (wind_hold_s <= 0.0) {
-    wind_target_mps = ((rand() % 8001) - 4000) / 1000.0;
-    if (wind_target_mps > WIND_MAX_MPS)
-      wind_target_mps = WIND_MAX_MPS;
-    if (wind_target_mps < -WIND_MAX_MPS)
-      wind_target_mps = -WIND_MAX_MPS;
-    wind_hold_s =
-        WIND_MIN_HOLD_S + (rand() % (WIND_MAX_HOLD_S - WIND_MIN_HOLD_S + 1));
+    wind_target_mps = Rng_Uniform(-WIND_MAX_MPS, WIND_MAX_MPS);
+    wind_hold_s = Rng_RangeInt(WIND_MIN_HOLD_S, WIND_MAX_HOLD_S);
   }
 
   wind_hold_s -= dt;
@@ -495,7 +553,7 @@ void TestSystem_Update(int inp, int step) {
   vent_mass_flow_kg_s = 0.0;
   if (vent_open) {
     double jitter =
-        1.0 + (((rand() % 2001) - 1000) / 1000.0) * VENT_FLOW_JITTER;
+        1.0 + Rng_Uniform(-1.0, 1.0) * VENT_FLOW_JITTER;
 
     vent_mass_flow_kg_s =
         Vent_MassFlow(helium_mass_kg, balloon_volume_m3, superpressure_pa, p,
@@ -602,9 +660,9 @@ int main(int argc, char **argv) {
 
   /* Optional first argument is an integer seed, for repeatable sweeps. */
   if (argc > 1)
-    srand((unsigned)strtoul(argv[1], NULL, 10));
+    Rng_Seed(strtoull(argv[1], NULL, 10));
   else
-    srand(time(NULL));
+    Rng_Seed((uint64_t)time(NULL));
 
   // -- START of application code in setup --
   /* Preserve the original roughly 50 s ascent-rate filter at any timestep.

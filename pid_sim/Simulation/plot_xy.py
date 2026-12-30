@@ -147,9 +147,11 @@ def main():
     colors = None
     colorbar_label = None
     categorical_map = None
+    numeric_color = False
     if args.color:
         raw_colors = [row.get(args.color) for row in kept_rows]
         if numeric_column(kept_rows, args.color):
+            numeric_color = True
             colors = [float(value) for value in raw_colors]
             colorbar_label = args.color
         else:
@@ -178,9 +180,44 @@ def main():
         else:
             ax.scatter(xs, ys, s=sizes, alpha=args.alpha, color="tab:blue",
                        edgecolors="none")
+    elif numeric_color:
+        cmap = plt.get_cmap(args.cmap)
+        unique_colors = sorted(set(colors))
+        if len(unique_colors) <= 20:
+            # A small number of numeric color levels (for example payload
+            # values) acts like a set of labeled groups.  Map each level
+            # through the colormap and add a colorbar instead of passing a
+            # raw float to matplotlib as a color.
+            norm = plt.Normalize(vmin=unique_colors[0],
+                                 vmax=unique_colors[-1])
+            groups = {}
+            for x, y, color in zip(xs, ys, colors):
+                groups.setdefault(color, []).append((x, y))
+            for color_value in unique_colors:
+                xg, yg = zip(*groups[color_value])
+                xa, ya, ymin, ymax = aggregate(xg, yg, args.agg)
+                mapped = cmap(norm(color_value))
+                ax.fill_between(xa, ymin, ymax, color=mapped, alpha=0.12)
+                ax.plot(xa, ya, "-o", color=mapped, markersize=4)
+            scalar = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+            scalar.set_array([])
+            fig.colorbar(scalar, ax=ax, label=colorbar_label)
+        else:
+            # Continuous numeric color: aggregate y by x and color the
+            # aggregated points by the mean color value at each x.
+            xa, ya, ymin, ymax = aggregate(xs, ys, args.agg)
+            color_groups = {}
+            for x, color in zip(xs, colors):
+                color_groups.setdefault(x, []).append(color)
+            mean_colors = [float(np.mean(color_groups[x])) for x in xa]
+            ax.fill_between(xa, ymin, ymax, color="tab:blue", alpha=0.15)
+            ax.plot(xa, ya, "-", color="tab:blue", linewidth=0.8, alpha=0.6)
+            scatter = ax.scatter(xa, ya, c=mean_colors, cmap=args.cmap,
+                                 s=args.marker_size, edgecolors="none",
+                                 zorder=3)
+            fig.colorbar(scatter, ax=ax, label=colorbar_label)
     else:
-        # Aggregate separately for each color group when a categorical color
-        # is supplied.
+        # Categorical color: aggregate separately for each color group.
         groups = {}
         for x, y, color in zip(xs, ys, colors):
             groups.setdefault(color, []).append((x, y))

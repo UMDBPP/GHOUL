@@ -11,7 +11,7 @@ sim_output.csv are left untouched.
 
 Example:
     python3 sweep_payload.py --min-lb 10 --max-lb 16 --runs 5
-    python3 sweep_payload.py --valve-mm 18 --csv sweep_18mm.csv
+    python3 sweep_payload.py --valve-mm 32 --csv sweep_32mm.csv
 """
 
 import argparse
@@ -104,8 +104,7 @@ def main():
         subset = [r for r in rows if r["payload_lb"] == lb]
 
         def span(key):
-            values = [r[key] / 1000 if key.endswith("_km") else r[key]
-                      for r in subset if r[key] is not None]
+            values = [r[key] for r in subset if r[key] is not None]
             if not values:
                 return "missed"
             return f"{min(values):g}-{max(values):g}"
@@ -116,7 +115,7 @@ def main():
     fieldnames = ["payload_lb", "payload_kg", "seed", "target_min", "h2_km",
                   "h3_km", "vent_s", "burst"]
     with open(args.csv, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"\nwrote {args.csv}")
