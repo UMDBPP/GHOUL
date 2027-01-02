@@ -1460,6 +1460,147 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.016 1.016)
+					)
+				)
+			)
+			(property "Value" "R_Small"
+				(at 1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Small_0_1"
+				(rectangle
+					(start -0.762 1.778)
+					(end 0.762 -1.778)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 0.762)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.762)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "Flight Line\nRetention Holes"
 		(exclude_from_sim no)
@@ -1502,12 +1643,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2e029c20-6610-41cb-b472-78f32eb7ab49")
-	)
-	(junction
-		(at 138.43 105.41)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2efaeccd-a0f6-46b2-bd48-fd069c196e3a")
 	)
 	(junction
 		(at 92.71 90.17)
@@ -1646,12 +1781,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f0d50032-33bd-4f3b-9028-83f808d984dd")
-	)
-	(junction
-		(at 138.43 72.39)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f9319054-47ea-4c1f-98b1-bf0416fbe5f4")
 	)
 	(wire
 		(pts
@@ -1795,16 +1924,6 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 110.49) (xy 138.43 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2fb61646-3a67-444d-9590-b0eac957fb2e")
-	)
-	(wire
-		(pts
 			(xy 125.73 123.19) (xy 177.8 123.19)
 		)
 		(stroke
@@ -1882,16 +2001,6 @@
 			(type default)
 		)
 		(uuid "4bc55a6a-0a7d-47f8-a95a-5267b53d0ae8")
-	)
-	(wire
-		(pts
-			(xy 114.3 110.49) (xy 115.57 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4d63ef83-893f-481a-bf54-594797c520fe")
 	)
 	(wire
 		(pts
@@ -2015,16 +2124,6 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 77.47) (xy 115.57 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6cefb869-5fd1-44ae-ba00-a601f92a20f7")
-	)
-	(wire
-		(pts
 			(xy 149.86 72.39) (xy 179.07 72.39)
 		)
 		(stroke
@@ -2132,16 +2231,6 @@
 			(type default)
 		)
 		(uuid "afde5f0a-6fd9-4361-9535-75fca9ea6d36")
-	)
-	(wire
-		(pts
-			(xy 135.89 77.47) (xy 138.43 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b06f5e22-77ed-4e41-b9f6-d400ffc007bf")
 	)
 	(wire
 		(pts
@@ -2295,7 +2384,7 @@
 	)
 	(hierarchical_label "CUT_2"
 		(shape input)
-		(at 114.3 110.49 180)
+		(at 109.22 110.49 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2306,7 +2395,7 @@
 	)
 	(hierarchical_label "CUT_1"
 		(shape input)
-		(at 114.3 77.47 180)
+		(at 109.22 77.47 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2314,6 +2403,109 @@
 			(justify right)
 		)
 		(uuid "e65bf824-f133-4e41-b31a-7ddde91c0a55")
+	)
+	(no_connect
+		(at 135.89 77.47)
+		(uuid "1d6318f0-4f8b-4769-8987-626decb02a1f")
+	)
+	(wire
+		(pts
+			(xy 109.22 77.47) (xy 111.76 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cdc4314f-e773-4e2a-a9b2-d77c6a9a728d")
+	)
+	(wire
+		(pts
+			(xy 111.76 77.47) (xy 115.57 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47426f65-3eb9-4ac7-8972-9e0fe507aabf")
+	)
+	(junction
+		(at 111.76 77.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "70fb8db0-23c2-4114-9e60-e9a221fcfaa4")
+	)
+	(wire
+		(pts
+			(xy 111.76 82.55) (xy 111.76 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b260202-cf30-430d-9ea5-a346b5a49fa5")
+	)
+	(junction
+		(at 111.76 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "86ed1d6d-1013-4210-854c-c03ccc262486")
+	)
+	(no_connect
+		(at 135.89 110.49)
+		(uuid "97d847c0-7cb1-43e6-9b79-26a672c32159")
+	)
+	(wire
+		(pts
+			(xy 109.22 110.49) (xy 111.76 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f0f312a-8f2b-434c-9f84-91d843d037f1")
+	)
+	(wire
+		(pts
+			(xy 111.76 110.49) (xy 115.57 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a65010bb-e6b0-456b-a2bc-9b25382d692f")
+	)
+	(junction
+		(at 111.76 110.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e62e710d-77d8-448c-808d-9d56701652ad")
+	)
+	(wire
+		(pts
+			(xy 111.76 115.57) (xy 111.76 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a7a2b47-834c-44cf-8748-f280dd6b1906")
+	)
+	(junction
+		(at 111.76 123.19)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4126125a-3465-4d83-a787-becf72a0b098")
+	)
+	(text "2S input (6.0-8.4V). C9, C10, C13, C15: 25V rated.\nL2, L3: 3.3uH, Isat >= 7A (e.g. XAL5030-332).\nOutput 3.6V into ~1 ohm nichrome. EN is on/off only, no PWM."
+		(exclude_from_sim no)
+		(at 82.55 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b8aa130-ca6b-447f-91f6-99d006d19973")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2662,7 +2854,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1210_3225Metric"
+		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL5030-XXX"
 			(at 146.05 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2965,7 +3157,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22nF"
+		(property "Value" "10uF"
 			(at 85.09 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3000,6 +3192,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 82.55 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 82.55 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3280,7 +3483,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "45k"
+		(property "Value" "49.9k"
 			(at 154.94 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3407,6 +3610,17 @@
 				)
 			)
 		)
+		(property "Voltage" "25V"
+			(at 92.71 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "5597e818-5821-4acd-8ce8-46d20d8c2152")
 		)
@@ -3446,7 +3660,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22nF"
+		(property "Value" "22uF"
 			(at 162.56 77.4699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3481,6 +3695,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 160.02 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "10V"
+			(at 160.02 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3529,7 +3754,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22nF"
+		(property "Value" "22uF"
 			(at 172.72 77.4699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3564,6 +3789,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 170.18 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "10V"
+			(at 170.18 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3780,7 +4016,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "45k"
+		(property "Value" "49.9k"
 			(at 154.94 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4022,7 +4258,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22nF"
+		(property "Value" "22uF"
 			(at 162.56 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4066,6 +4302,17 @@
 				)
 			)
 		)
+		(property "Voltage" "10V"
+			(at 160.02 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "96242134-5d26-4044-b3dc-522f586bd724")
 		)
@@ -4076,89 +4323,6 @@
 			(project "Grendel"
 				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/06a486b0-bf48-40f1-9ed6-10ef7da9b5ae"
 					(reference "C16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_name "R_Small_1")
-		(lib_id "Device:R_Small")
-		(at 138.43 74.93 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a73664b4-a92e-4527-890b-9b86ab7ef0a3")
-		(property "Reference" "R7"
-			(at 139.7 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 139.7 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 138.43 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, small symbol"
-			(at 138.43 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3d871da4-9e0f-4c16-aee7-534c314ee70e")
-		)
-		(pin "2"
-			(uuid "4e7b2928-433e-4e1e-a153-4554e080896d")
-		)
-		(instances
-			(project "Grendel"
-				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/06a486b0-bf48-40f1-9ed6-10ef7da9b5ae"
-					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -4188,7 +4352,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22nF"
+		(property "Value" "22uF"
 			(at 172.72 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4223,6 +4387,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 170.18 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "10V"
+			(at 170.18 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4483,89 +4658,6 @@
 		)
 	)
 	(symbol
-		(lib_name "R_Small_1")
-		(lib_id "Device:R_Small")
-		(at 138.43 107.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bcc9f109-8b9a-44a7-902f-2787c64131cc")
-		(property "Reference" "R8"
-			(at 139.7 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 139.7 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 138.43 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, small symbol"
-			(at 138.43 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "075a92a0-193b-4a17-8b0f-bf451eddc57c")
-		)
-		(pin "2"
-			(uuid "2e2e37d1-8075-4014-93a0-9a512bcff604")
-		)
-		(instances
-			(project "Grendel"
-				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/06a486b0-bf48-40f1-9ed6-10ef7da9b5ae"
-					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Small")
 		(at 149.86 78.74 0)
 		(mirror y)
@@ -4588,7 +4680,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10pF"
+		(property "Value" "30pF"
 			(at 147.32 80.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4671,7 +4763,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22nF"
+		(property "Value" "10uF"
 			(at 85.09 77.4699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4706,6 +4798,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 82.55 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "25V"
+			(at 82.55 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4762,7 +4865,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1210_3225Metric"
+		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL5030-XXX"
 			(at 146.05 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -4990,7 +5093,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10pF"
+		(property "Value" "30pF"
 			(at 147.32 113.0299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5366,6 +5469,17 @@
 				)
 			)
 		)
+		(property "Voltage" "25V"
+			(at 92.71 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0acf3b12-8cea-4870-8413-a6f209325a2d")
 		)
@@ -5376,6 +5490,168 @@
 			(project "Grendel"
 				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/06a486b0-bf48-40f1-9ed6-10ef7da9b5ae"
 					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 111.76 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d9cc2fa3-3113-4d41-ac75-ec0cb44d0333")
+		(property "Reference" "R27"
+			(at 110.49 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100k"
+			(at 110.49 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 111.76 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 111.76 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2bf01195-e145-4b85-810d-314fa3b2c32e")
+		)
+		(pin "2"
+			(uuid "af9470c2-9883-4e2d-867d-67ff03619e4f")
+		)
+		(instances
+			(project "Grendel"
+				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/06a486b0-bf48-40f1-9ed6-10ef7da9b5ae"
+					(reference "R27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 111.76 113.03 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "176b5f30-cf39-4df9-85fc-a913b7f361b6")
+		(property "Reference" "R28"
+			(at 110.49 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100k"
+			(at 110.49 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 111.76 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 111.76 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3ca9c4fc-239e-4aad-9247-d480074f12f7")
+		)
+		(pin "2"
+			(uuid "8b5606cd-b71a-42ee-97b2-e4f3f12225ee")
+		)
+		(instances
+			(project "Grendel"
+				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/06a486b0-bf48-40f1-9ed6-10ef7da9b5ae"
+					(reference "R28")
 					(unit 1)
 				)
 			)
