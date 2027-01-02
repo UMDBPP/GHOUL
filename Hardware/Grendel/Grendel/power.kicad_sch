@@ -3419,6 +3419,358 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Transistor_FET:DMP3013SFV"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "DMP3013SFV"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SON:Diodes_PowerDI3333-8"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMP3013SFV.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "-12A Id, -30V Vds, P-Channel Power MOSFET, 9.5mOhm Ron, 33.7nC Qg (typ), PowerDI3333-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "P-Channel MOSFET"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Diodes*PowerDI3333*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "DMP3013SFV_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0) (xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 -0.508) (xy 2.921 -0.381) (xy 3.683 -0.381) (xy 3.81 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "DMP3013SFV_1_1"
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(hide yes)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(hide yes)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "3.3V SMPS"
 		(exclude_from_sim no)
@@ -3852,16 +4204,6 @@
 			(type default)
 		)
 		(uuid "374580f5-a82a-4d32-bcfa-31738f115d3b")
-	)
-	(wire
-		(pts
-			(xy 95.25 102.87) (xy 95.25 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d81ab43-6262-4ef5-8684-9c740eda4a78")
 	)
 	(wire
 		(pts
@@ -4513,16 +4855,6 @@
 		)
 		(uuid "e59c50ae-9891-4eed-b348-0b80468eaa37")
 	)
-	(wire
-		(pts
-			(xy 95.25 107.95) (xy 95.25 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e5fd954c-dcc0-46af-8d05-41321eb014fb")
-	)
 	(polyline
 		(pts
 			(xy 57.15 91.44) (xy 15.24 91.44)
@@ -4542,16 +4874,6 @@
 			(type default)
 		)
 		(uuid "ebcfc6d4-c80e-4039-9078-3dfe72af71cd")
-	)
-	(wire
-		(pts
-			(xy 95.25 116.84) (xy 95.25 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ed37c5ce-d28d-4f2e-b3bf-bdc62360918e")
 	)
 	(wire
 		(pts
@@ -4642,100 +4964,6 @@
 			(justify left bottom)
 		)
 		(uuid "66954b98-be9b-4898-b942-430fe10b8ef7")
-	)
-	(wire
-		(pts
-			(xy 93.98 109.22) (xy 95.25 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ae9d22ec-48cc-402a-9c8e-93eea57556bd")
-	)
-	(wire
-		(pts
-			(xy 93.98 111.76) (xy 95.25 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "335d9ce5-26f6-4d43-9ed7-2530db04c9bb")
-	)
-	(wire
-		(pts
-			(xy 95.25 111.76) (xy 95.25 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b250d08d-abc0-440d-acf8-883f53fb2584")
-	)
-	(polyline
-		(pts
-			(xy 71.12 92.71) (xy 99.06 92.71)
-		)
-		(stroke
-			(width 0.254)
-			(type dash)
-		)
-		(uuid "1e789bbc-2bf5-4a62-a497-9daa081907d4")
-	)
-	(polyline
-		(pts
-			(xy 99.06 92.71) (xy 99.06 135.89)
-		)
-		(stroke
-			(width 0.254)
-			(type dash)
-		)
-		(uuid "e0a162be-a55f-49c2-b696-592b1b1a8080")
-	)
-	(polyline
-		(pts
-			(xy 99.06 135.89) (xy 71.12 135.89)
-		)
-		(stroke
-			(width 0.254)
-			(type dash)
-		)
-		(uuid "39a00490-8dee-455f-a7bc-f0375ad5a58b")
-	)
-	(polyline
-		(pts
-			(xy 71.12 135.89) (xy 71.12 92.71)
-		)
-		(stroke
-			(width 0.254)
-			(type dash)
-		)
-		(uuid "9dac04f6-33b5-4440-8bc5-caa98d6ab5bd")
-	)
-	(text "2S Battery Input"
-		(exclude_from_sim no)
-		(at 72.39 134.62 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "27b545bc-4bb6-4624-8eed-43155eadf331")
-	)
-	(text "XT30 pin 1 -, pin 2 +\nCharge off board"
-		(exclude_from_sim no)
-		(at 72.39 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "879123ec-7b1c-4f54-9e38-3e1daf7485aa")
 	)
 	(wire
 		(pts
@@ -5270,11 +5498,135 @@
 		)
 		(uuid "c54a5436-3566-40fb-89e6-7af6c2dd8532")
 	)
+	(wire
+		(pts
+			(xy 35.56 102.87) (xy 60.96 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8acb1c63-9399-4f90-9bcf-38fc9a84152c")
+	)
+	(label "VBAT_IN"
+		(at 43.18 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "85f53ed6-a0c1-404a-96b5-8b9250a42e9b")
+	)
+	(wire
+		(pts
+			(xy 35.56 105.41) (xy 38.1 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7df796f0-864e-4064-9ced-74fc1e91a52d")
+	)
+	(wire
+		(pts
+			(xy 38.1 105.41) (xy 38.1 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7474a8fb-1e97-432c-81af-e4d28b36ecb4")
+	)
+	(wire
+		(pts
+			(xy 38.1 107.95) (xy 38.1 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b13d889-d2b2-4fe9-a8ee-c1e2b86819a6")
+	)
 	(junction
-		(at 95.25 116.84)
+		(at 38.1 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "cccd4889-fb18-4280-8c71-614c81a4bc73")
+		(uuid "b6cff28e-cfd5-41bd-b2d8-b14be5c2ec47")
+	)
+	(wire
+		(pts
+			(xy 71.12 102.87) (xy 95.25 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbe0425c-5dda-4419-bdb2-75ba25e59f40")
+	)
+	(polyline
+		(pts
+			(xy 15.24 92.71) (xy 99.06 92.71)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+		)
+		(uuid "61e7a597-08c8-4669-919a-c0e7736253e5")
+	)
+	(polyline
+		(pts
+			(xy 99.06 92.71) (xy 99.06 135.89)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+		)
+		(uuid "627610c1-c8a9-45ca-9630-42e0775c0eb3")
+	)
+	(polyline
+		(pts
+			(xy 99.06 135.89) (xy 15.24 135.89)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+		)
+		(uuid "19a982b4-2485-4df3-9ae0-b101881eeba6")
+	)
+	(polyline
+		(pts
+			(xy 15.24 135.89) (xy 15.24 92.71)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+		)
+		(uuid "35b781b1-7226-4994-9766-860c94f4de83")
+	)
+	(text "2S Battery Input"
+		(exclude_from_sim no)
+		(at 16.51 134.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d7fcc30-60f8-4b28-8c48-7a672b58158e")
+	)
+	(text "XT30 pin 1 -, pin 2 +. Charge off board.\nQ1: reverse-polarity protection. Drain to battery, source to load."
+		(exclude_from_sim no)
+		(at 16.51 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2c64c89c-55ca-4502-ab18-6a021b44eabc")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6821,83 +7173,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 95.25 118.11 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a06d9bb0-caab-4699-86ad-f9e6d7db943c")
-		(property "Reference" "#PWR045"
-			(at 95.25 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 95.25 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 95.25 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 95.25 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 95.25 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "51cf2fa0-4ec7-4060-ab01-30f8bda55602")
-		)
-		(instances
-			(project "Grendel"
-				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/57e159b9-0005-4ee7-94c3-d3aee06f02cb"
-					(reference "#PWR045")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_name "VBUS_2")
 		(lib_id "power:VBUS")
 		(at 22.86 72.39 0)
@@ -7893,88 +8168,6 @@
 			(project "Grendel"
 				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/57e159b9-0005-4ee7-94c3-d3aee06f02cb"
 					(reference "#PWR066")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x02_Pin")
-		(at 88.9 111.76 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a5eca660-e7bd-47a6-8054-61c787e6270d")
-		(property "Reference" "BT1"
-			(at 82.55 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "2S"
-			(at 82.55 111.76 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal"
-			(at 88.9 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2663a862-c76a-49e2-ac0f-65df2573fa74")
-		)
-		(pin "2"
-			(uuid "2f9f92c4-bf7a-43cc-93a2-6867f26ff676")
-		)
-		(instances
-			(project "Grendel"
-				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/57e159b9-0005-4ee7-94c3-d3aee06f02cb"
-					(reference "BT1")
 					(unit 1)
 				)
 			)
@@ -9310,8 +9503,9 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 95.25 116.84 270)
+		(lib_id "Connector:Conn_01x02_Pin")
+		(at 30.48 105.41 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9319,31 +9513,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "553b9eec-f2d2-40a7-8cb2-df69115850aa")
-		(property "Reference" "#FLG04"
-			(at 97.15 115.57 0)
-			(hide yes)
+		(uuid "b9ce8e1a-59fe-40ff-963c-b86a39500df0")
+		(property "Reference" "BT1"
+			(at 24.13 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "PWR_FLAG"
-			(at 95.25 112.44 0)
-			(hide yes)
+		(property "Value" "2S"
+			(at 24.13 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 95.25 116.84 0)
+		(property "Footprint" "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal"
+			(at 30.48 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9354,7 +9548,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 95.25 116.84 0)
+			(at 30.48 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9365,7 +9559,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 95.25 116.84 0)
+			(at 30.48 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9376,12 +9570,416 @@
 			)
 		)
 		(pin "1"
-			(uuid "d74d165b-8659-4399-8464-3b3630d12286")
+			(uuid "441245b3-3cb3-4f1f-804e-35b75dfc4797")
+		)
+		(pin "2"
+			(uuid "88949525-e4f5-4515-9a0c-23f54d72f57c")
+		)
+		(instances
+			(project "Grendel"
+				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/57e159b9-0005-4ee7-94c3-d3aee06f02cb"
+					(reference "BT1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 38.1 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "29f796f7-310b-4760-8cf2-362648858c11")
+		(property "Reference" "#PWR090"
+			(at 40 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 38.1 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 38.1 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 38.1 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f6064a1b-30e4-41f5-b90c-c73056f998ed")
+		)
+		(instances
+			(project "Grendel"
+				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/57e159b9-0005-4ee7-94c3-d3aee06f02cb"
+					(reference "#PWR090")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 38.1 107.95 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "497607af-2158-4f58-b59c-1b958ddd75d8")
+		(property "Reference" "#FLG04"
+			(at 40 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 38.1 103.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 38.1 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 38.1 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "83239e4a-d240-4c35-9b73-29c37683fe70")
 		)
 		(instances
 			(project "Grendel"
 				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/57e159b9-0005-4ee7-94c3-d3aee06f02cb"
 					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:DMP3013SFV")
+		(at 66.04 105.41 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "19aaab81-d94d-412e-b5b1-2a520afdc93f")
+		(property "Reference" "Q1"
+			(at 66.04 96.52 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DMP3013SFV"
+			(at 66.04 99.06 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SON:Diodes_PowerDI3333-8"
+			(at 66.04 105.41 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMP3013SFV.pdf"
+			(at 66.04 105.41 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-12A Id, -30V Vds, P-Channel Power MOSFET"
+			(at 66.04 105.41 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9d47b515-c512-4ece-9a21-7804d93344d7")
+		)
+		(pin "2"
+			(uuid "c50f10fd-3ebc-46f5-8adf-0512150da11b")
+		)
+		(pin "3"
+			(uuid "b77e95c9-77fa-444f-834f-1f912f579d99")
+		)
+		(pin "4"
+			(uuid "72b107b8-44f2-41a0-b0f5-0e1349e66a8b")
+		)
+		(pin "5"
+			(uuid "dffe0cb0-44ac-4477-a852-f304269e1685")
+		)
+		(instances
+			(project "Grendel"
+				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/57e159b9-0005-4ee7-94c3-d3aee06f02cb"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 66.04 113.03 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9367154d-a151-430a-920c-2eb66242776a")
+		(property "Reference" "R38"
+			(at 67.94 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 67.94 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 66.04 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 66.04 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5936c180-29c7-42e5-a536-cf08c7250311")
+		)
+		(pin "2"
+			(uuid "47430e0a-5aea-4f0d-8a2b-9e4d15f98104")
+		)
+		(instances
+			(project "Grendel"
+				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/57e159b9-0005-4ee7-94c3-d3aee06f02cb"
+					(reference "R38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 66.04 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7915d1d1-69ef-4a33-8181-37d4bb86e045")
+		(property "Reference" "#PWR091"
+			(at 67.94 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 66.04 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 66.04 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 66.04 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "93101bf6-d936-47a8-a2f1-40275199af50")
+		)
+		(instances
+			(project "Grendel"
+				(path "/150bcc2e-5893-489a-8a84-796aeb2b880c/57e159b9-0005-4ee7-94c3-d3aee06f02cb"
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)

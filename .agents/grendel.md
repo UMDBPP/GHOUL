@@ -12,10 +12,14 @@ from datasheets, not bench tested.
 - Servo: FS90MG-class 9 g analog servo, 4.8-6 V.
 - Keep the battery temperature probes and the servo connection. No accelerometer.
 - Leave the J10 heaters alone for now; they have been used on 2S before.
+- Board heater: copy the Terminator T1100 circuit, but keep it off until firmware arms it.
+- Reverse-polarity protection on the battery input.
 
 ## Drawn on 2027-01-02
 ### Power sheet
 - Removed the 1S charger: U7, U9, D2, C19, C23, R13, R16, R19, R23.
+- Q1 (DMP3013SFV P-MOSFET, gate to GND through R38 100k) is the battery reverse-polarity protection.
+  `VBAT_IN` is the connector side; `+BATT` is the protected side.
 - BT1 is an XT30. KiCad's footprint has **pin 1 = negative, pin 2 = positive**.
 - U4 enable divider R14 100k / R17 25.5k: on near 6.0 V, off near 4.3 V. This does not protect
   the cells; use a protected pack.
@@ -28,29 +32,38 @@ from datasheets, not bench tested.
 - L2/L3 use the XAL5030 footprint.
 
 ### Main sheet
-- Gate pulldowns R32-R34 on Q3, Q5, Q4. J15 servo, J16 temperature probes, battery sense R36/R37/C33.
+- Board heater, as on T1100: +3V3 -> R5 (5 ohm) -> `R_HEAT` copper trace -> Q4 (PJA3432) -> GND.
+  Q4's gate is `TEMP_ALERT` (U3 TMP1075 ALERT). Unlike T1100, its pull-up R26 is fed from `HEATER_ARM`
+  (PA2), and R34 (100k) pulls the gate low, so the heater is off until PA2 is driven high.
+  R5 is 2512 here (0603 on T1100): about 0.8 W in R5 and 0.5 W in the trace, calculated.
+- Gate pulldowns R32, R33 on Q3, Q5. J15 servo, J16 temperature probes, battery sense R36/R37/C33.
 - Capacitor voltage ratings are in a hidden "Voltage" field on the changed capacitors.
 
 | Net | LoRa-E5 pin | Use |
 |---|---|---|
 | SERVO_PWM | PA3 (TIM2_CH4) | J15 pin 1 (pin 2 +5V, pin 3 GND) |
+| HEATER_ARM | PA2 | high = U3 may switch the board heater; low or floating = off (not on J8) |
 | SERVO_EN | PB14 | U11 enable, active high |
 | VBAT_SENSE | PA15 (ADC_IN11) | battery / 3 |
 | TEMP_1W | PA0 | J16 pin 2 (pin 1 GND, pin 3 +3V3) |
 | PB13_ADC | PB13 (ADC_IN0) | spare |
 
-All five are also on J8 for test access. Don't drive them from J8 while the board uses them.
+The others are also on J8 for test access. Don't drive them from J8 while the board uses them.
 
 ## Open
-- R5 (5 ohm, 0603, across 3.3 V) dissipates about 2.2 W and is unchanged. Needs a target heater power.
-- TPS56425x variant (TPS564252, 255 or 257) is not chosen; they differ in light-load mode.
-- No reverse-polarity protection on the battery input.
+- Heater trace layout: T1100 uses 307 mm x 0.1 mm on an inner layer (about 3.5 ohm), in series between
+  R5 and Q4. Grendel's PCB is set to 2 layers, so it needs at least 4. DRC cannot check the trace length.
+- TPS56425x variant: TPS564252 (light-load power saving) is recommended, not confirmed. 252, 255 and 257
+  are all drop-in with the present parts.
 
 ## Constraints
 - TPS56425x: 3-17 V in, 4 A, FB 0.6 V. EN and PG are 6 V absolute maximum, so never tie EN
   to the battery.
 - Cutdown bucks have a 1.6 ms soft start: use plain on/off, not the PWM ramp in
   `Code/GhoulCode/GhoulCode.ino`. That firmware targets the old Teensy board.
+- Heater firmware order: write U3's limits over I2C (T1100 uses THIGH -10 C, TLOW -15 C), read them back, then
+  drive HEATER_ARM high. U3 powers up with 75/80 C limits, so arming first would turn the heater on.
+  Do not arm on USB power alone: the heater draws about 0.4 A and U10 is rated 300 mA.
 - `TEMP_ALERT` (U3) does not reach the MCU; poll over I2C.
 
 ## Repo issues
