@@ -146,5 +146,27 @@
 		(layer "Edge.Cuts")
 		(uuid "3cf49ee7-1cc2-4b3f-aeb7-d4d91c0c9141")
 	)
+	(gr_rect
+		(start 122.5 72)
+		(end 182.5 128)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "b9db3645-0e83-4c46-8e72-a7c03665e81c")
+	)
+	(gr_rect
+		(start 126 99)
+		(end 136 101)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "95ad3754-c26b-440b-bf4b-6bc7b06ecd93")
+	)
 	(embedded_fonts no)
 )
