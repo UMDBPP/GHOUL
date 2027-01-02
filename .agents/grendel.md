@@ -73,10 +73,13 @@ The others are also on J8 for test access. Don't drive them from J8 while the bo
 - `TEMP_ALERT` (U3) does not reach the MCU; poll over I2C.
 
 ## Repo issues
-- `Hardware/libraries/kicad-lib` is a submodule (UMDBPP/kicad-lib). The TPS56425x symbol, U3's
-  WSON-8 footprint and corrected LM66200 pin types are in https://github.com/UMDBPP/kicad-lib/pull/1
-  (open as of 2027-01-02). Until it merges and the submodule is updated here, fresh clones lack them.
-- After that, run Update Symbols from Library on U5, U6 and U11, without updating Value fields.
+- `Hardware/libraries/kicad-lib` is a submodule (UMDBPP/kicad-lib). It has the TPS56425x symbol, U3's WSON-8
+  footprint and corrected LM66200 pin types (https://github.com/UMDBPP/kicad-lib/pull/1, merged 2027-01-02).
+  After pulling, run `git submodule update --init`.
+- Still to do in KiCad: Update Symbols from Library on U5, U6, U10 and U11 without updating Value fields, and
+  Update Footprints from Library on U3 (the board still has its old solder paste openings).
+- U5, U6 and U11: set Value to the TPS56425x variant ordered.
+- U3 has open vias under its solder paste: order the board with filled or plugged vias.
 - Grendel's `fp-lib-table` uses absolute paths and has a duplicate, broken `GHOUL` entry.
   Prefer `${KIPRJMOD}` paths.
 - J3 and J4 are on the PCB but not in the schematic.
