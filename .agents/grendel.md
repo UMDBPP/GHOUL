@@ -3,7 +3,7 @@
 Last updated: 2027-01-02. Project: `Hardware/Grendel/Grendel/` (KiCad 10).
 
 Status: the schematic was updated for 2S on 2027-01-02 (the changes under "Drawn"). The PCB has
-**not** been updated from it, and has no tracks, zones or outline. The values are calculated
+**not** been updated from it, and has no tracks, zones or outline; only its layer stackup is set. The values are calculated
 from datasheets, not bench tested.
 
 ## Decided
@@ -14,6 +14,9 @@ from datasheets, not bench tested.
 - Leave the J10 heaters alone for now; they have been used on 2S before.
 - Board heater: copy the Terminator T1100 circuit, but keep it off until firmware arms it.
 - Reverse-polarity protection on the battery input.
+- PCB: 4 layers, JLCPCB stackup JLC04161H-7628 (1.6 mm, 1 oz outer, 0.5 oz inner), set in the board file.
+  F.Cu 0.035 / prepreg 0.2104 (Er 4.4) / In1 0.0152 / core 1.065 (Er 4.6) / In2 0.0152 / prepreg 0.2104 / B.Cu 0.035 mm.
+  Source: https://jlcpcb.com/impedance. Select this stackup when ordering.
 
 ## Drawn on 2027-01-02
 ### Power sheet
@@ -52,7 +55,10 @@ The others are also on J8 for test access. Don't drive them from J8 while the bo
 
 ## Open
 - Heater trace layout: T1100 uses 307 mm x 0.1 mm on an inner layer (about 3.5 ohm), in series between
-  R5 and Q4. Grendel's PCB is set to 2 layers, so it needs at least 4. DRC cannot check the trace length.
+  R5 and Q4. Grendel's inner copper is the same 0.0152 mm, so the same trace gives the same resistance.
+  The board's minimum track width is 0.2 mm; `Grendel.kicad_dru` allows 0.1 mm on net `/R_HEAT` only, so
+  update that rule if the net is renamed.
+  JLCPCB lists 0.25 mm same-net spacing (check the serpentine). DRC cannot check the trace length.
 - TPS56425x variant: TPS564252 (light-load power saving) is recommended, not confirmed. 252, 255 and 257
   are all drop-in with the present parts.
 

@@ -1,0 +1,8 @@
+(version 1)
+
+# The board heater is a long 0.1 mm trace on an inner layer (copied from Terminator T1100).
+# Every other net keeps the board's 0.2 mm minimum track width.
+(rule "Board heater trace width"
+	(condition "A.NetName == '/R_HEAT'")
+	(constraint track_width (min 0.1mm))
+)
