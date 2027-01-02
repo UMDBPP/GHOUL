@@ -21,7 +21,7 @@
 					)
 				)
 			)
-			(property "Value" ""
+			(property "Value" "TPS56425x"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -31,18 +31,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-563"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -53,7 +42,40 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps564252.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "3-17V input, 4A synchronous buck converter, SOT-563. Set Value to the variant ordered: TPS564252 (Eco-mode), TPS564255 (out-of-audio) or TPS564257 (FCCM)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "step-down dcdc buck TPS564252 TPS564255 TPS564257"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?563*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -112,7 +134,7 @@
 						)
 					)
 				)
-				(pin input line
+				(pin power_in line
 					(at 0 -10.16 90)
 					(length 2.54)
 					(name "GND"
@@ -130,7 +152,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin open_collector line
 					(at 10.16 0 180)
 					(length 2.54)
 					(name "PG"
@@ -3923,7 +3945,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "TPS564252"
 			(at 125.73 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3944,7 +3966,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps564252.pdf"
 			(at 125.73 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -3955,7 +3977,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3-17V input, 4A synchronous buck converter, SOT-563. Set Value to the variant ordered: TPS564252 (Eco-mode), TPS564255 (out-of-audio) or TPS564257 (FCCM)"
 			(at 125.73 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -5174,7 +5196,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "TPS564252"
 			(at 125.73 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5195,7 +5217,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps564252.pdf"
 			(at 125.73 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -5206,7 +5228,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3-17V input, 4A synchronous buck converter, SOT-563. Set Value to the variant ordered: TPS564252 (Eco-mode), TPS564255 (out-of-audio) or TPS564257 (FCCM)"
 			(at 125.73 110.49 0)
 			(hide yes)
 			(show_name no)

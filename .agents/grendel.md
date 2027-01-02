@@ -2,9 +2,9 @@
 
 Last updated: 2027-01-02. Project: `Hardware/Grendel/Grendel/` (KiCad 10).
 
-Status: the schematic was updated for 2S on 2027-01-02 (the changes under "Drawn"). The PCB has
-**not** been updated from it, and has no tracks, zones or outline; only its layer stackup is set. The values are calculated
-from datasheets, not bench tested.
+Status: the schematic was updated for 2S, and the PCB was updated from it, on 2027-01-02. Parts are
+unplaced (new ones are in rows below the rest) and there are no tracks, zones or outline. The values are
+calculated from datasheets, not bench tested.
 
 ## Decided
 - 2S battery (about 6.0-8.4 V), charged off the board.
@@ -17,6 +17,10 @@ from datasheets, not bench tested.
 - PCB: 4 layers, JLCPCB stackup JLC04161H-7628 (1.6 mm, 1 oz outer, 0.5 oz inner), set in the board file.
   F.Cu 0.035 / prepreg 0.2104 (Er 4.4) / In1 0.0152 / core 1.065 (Er 4.6) / In2 0.0152 / prepreg 0.2104 / B.Cu 0.035 mm.
   Source: https://jlcpcb.com/impedance. Select this stackup when ordering.
+- Bucks U5, U6, U11: TPS564252 (light-load power saving). TPS564255 and TPS564257 are drop-in alternatives.
+- Reference text: 0.5 x 0.5 mm (0.125 mm stroke) on small parts, 1.0 mm on large ones, upright, outside every
+  courtyard. The board's minimum text height is 0.5 mm to allow this. JLCPCB publishes a 1.0 mm / 0.15 mm
+  minimum, but Terminator T1100 uses 0.5 mm too. Recheck the text after placement.
 
 ## Drawn on 2027-01-02
 ### Power sheet
@@ -59,8 +63,6 @@ The others are also on J8 for test access. Don't drive them from J8 while the bo
   The board's minimum track width is 0.2 mm; `Grendel.kicad_dru` allows 0.1 mm on net `/R_HEAT` only, so
   update that rule if the net is renamed.
   JLCPCB lists 0.25 mm same-net spacing (check the serpentine). DRC cannot check the trace length.
-- TPS56425x variant: TPS564252 (light-load power saving) is recommended, not confirmed. 252, 255 and 257
-  are all drop-in with the present parts.
 
 ## Constraints
 - TPS56425x: 3-17 V in, 4 A, FB 0.6 V. EN and PG are 6 V absolute maximum, so never tie EN
@@ -76,13 +78,11 @@ The others are also on J8 for test access. Don't drive them from J8 while the bo
 - `Hardware/libraries/kicad-lib` is a submodule (UMDBPP/kicad-lib). It has the TPS56425x symbol, U3's WSON-8
   footprint and corrected LM66200 pin types (https://github.com/UMDBPP/kicad-lib/pull/1, merged 2027-01-02).
   After pulling, run `git submodule update --init`.
-- Still to do in KiCad: Update Symbols from Library on U5, U6, U10 and U11 without updating Value fields, and
-  Update Footprints from Library on U3 (the board still has its old solder paste openings).
-- U5, U6 and U11: set Value to the TPS56425x variant ordered.
+- Don't run Update Symbols from Library on U10: the library symbol has the ST pin on the other side, which breaks
+  its connection to R24, and its footprint link has no library name. U10's pin types already match the library.
 - U3 has open vias under its solder paste: order the board with filled or plugged vias.
 - Grendel's `fp-lib-table` uses absolute paths and has a duplicate, broken `GHOUL` entry.
   Prefer `${KIPRJMOD}` paths.
-- J3 and J4 are on the PCB but not in the schematic.
 - U3/U4 footprints have 0.20-0.25 mm holes; the board minimum is set to 0.3 mm.
 
 ## Checking work
