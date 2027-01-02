@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Plot the relationships in a sweep_grid.py CSV.
 
-The script auto-detects which payload/fill/valve/deadband axes actually
-vary, then writes:
+The script auto-detects which sweep axes actually vary.  A sweep over several
+targets is plotted as altitude error, so different targets are not averaged
+together.  It writes:
 
   *_curves.png          response versus each swept axis
   *_heatmaps.png        response surfaces for each pair of swept axes
@@ -31,6 +32,14 @@ AXES = [
     ("initial_ascent_mps", "Initial ascent (m/s)"),
     ("valve_mm", "Effective vent (mm)"),
     ("deadband_mm_s", "Deadband (mm/s)"),
+    ("target_km", "Target altitude (km)"),
+    ("wind_max_mps", "Max wind (m/s)"),
+    ("min_deadband_mm_s", "Min deadband (mm/s)"),
+    ("taper_lead_m", "Taper lead (m)"),
+    ("taper_m", "Taper span (m)"),
+    ("altitude_control_time_s", "Altitude control (s)"),
+    ("filter_tau_s", "Filter tau (s)"),
+    ("vent_rate_error_full_duty_mms", "Full-duty error (mm/s)"),
 ]
 
 RESPONSES = [
@@ -43,11 +52,14 @@ RESPONSES = [
 NUMERIC_COLUMNS = [
     "payload_lb", "payload_kg", "initial_ascent_mps", "valve_mm",
     "deadband_mm_s", "helium_fill_kg", "seed", "target_min", "h2_km",
-    "h3_km", "h3_min_km", "h3_max_km", "vent_s",
+    "h3_km", "h3_min_km", "h3_max_km", "vent_s", "target_km",
+    "wind_max_mps", "min_deadband_mm_s", "taper_lead_m", "taper_m",
+    "altitude_control_time_s", "filter_tau_s",
+    "vent_rate_error_full_duty_mms",
 ]
 
 
-def load_rows(path):
+def load_rows(path, default_target_km=23.0):
     rows = []
     with open(path, newline="") as f:
         for raw in csv.DictReader(f):
@@ -63,7 +75,8 @@ def load_rows(path):
             row["reached"] = row.get("target_min") is not None
             row["burst"] = str(raw.get("burst", "")).strip().lower() == "true"
             if "h3_km" in row:
-                row["h3_error_km"] = row["h3_km"] - 23.0
+                row["h3_error_km"] = row["h3_km"] - row.get("target_km",
+                                                           default_target_km)
             if "h3_min_km" in row and "h3_max_km" in row:
                 row["h3_span_km"] = row["h3_max_km"] - row["h3_min_km"]
             rows.append(row)
@@ -87,6 +100,8 @@ def varying_axes(rows):
 def available_responses(rows):
     responses = []
     for key, label, style in RESPONSES:
+        if style == "target":
+            key, label = altitude_response(rows)
         if any(key in row for row in rows):
             responses.append((key, label, style))
     return responses
@@ -104,6 +119,13 @@ def mean_curve(rows, xkey, ykey):
     mins = [float(np.min(groups[x])) for x in xs]
     maxs = [float(np.max(groups[x])) for x in xs]
     return xs, means, mins, maxs, counts
+
+
+def altitude_response(rows):
+    """Use altitude error when the sweep mixes targets, else altitude."""
+    if len(unique_values(rows, "target_km")) > 1:
+        return "h3_error_km", "3 h altitude error (km)"
+    return "h3_km", "3 h altitude (km)"
 
 
 def plot_curves(rows, axes, responses, outpath, target_km):
@@ -160,7 +182,7 @@ def plot_heatmaps(rows, axes, outpath):
     if not pairs:
         return False
     value_plots = [
-        ("h3_km", "3 h altitude (km)"),
+        altitude_response(rows),
         ("vent_s", "Total vent time (s)"),
         ("reached", "Target reached fraction"),
     ]
@@ -212,14 +234,15 @@ def plot_heatmaps(rows, axes, outpath):
 
 
 def relationship_columns(rows):
-    order = ["payload_lb", "initial_ascent_mps", "valve_mm", "deadband_mm_s",
-             "helium_fill_kg", "h3_km", "vent_s", "target_min"]
+    order = ([key for key, _ in AXES]
+             + ["helium_fill_kg", altitude_response(rows)[0], "vent_s",
+                "target_min"])
     columns = []
     for key in order:
         values = [row[key] for row in rows if key in row]
         if len(values) >= 2 and len(set(round(v, 6) for v in values)) > 1:
             columns.append(key)
-    return columns[:8]
+    return columns
 
 
 def plot_relationships(rows, outpath):
@@ -310,20 +333,29 @@ def main():
                         help="output directory (default: plots)")
     parser.add_argument("--prefix", default=None,
                         help="output filename prefix (default: CSV stem)")
-    parser.add_argument("--target-km", type=float, default=23.0)
+    parser.add_argument("--target-km", type=float, default=None,
+                        help="target line; default is the CSV's target_km, "
+                             "or 23 if the column is missing")
     parser.add_argument("--no-curves", action="store_true")
     parser.add_argument("--no-heatmaps", action="store_true")
     parser.add_argument("--no-relationships", action="store_true")
     parser.add_argument("--no-correlation", action="store_true")
     args = parser.parse_args()
 
-    rows = load_rows(args.csv)
+    rows = load_rows(args.csv, 23.0 if args.target_km is None
+                     else args.target_km)
     if not rows:
         raise SystemExit(f"no rows found in {args.csv}")
 
     os.makedirs(args.outdir, exist_ok=True)
     stem = args.prefix or os.path.splitext(os.path.basename(args.csv))[0]
     axes = varying_axes(rows)
+    targets = unique_values(rows, "target_km")
+    target_km = args.target_km
+    if len(targets) > 1:
+        target_km = 0.0  # curves show altitude error
+    elif target_km is None:
+        target_km = targets[0] if targets else 23.0
     responses = available_responses(rows)
 
     if not axes:
@@ -333,7 +365,7 @@ def main():
     written = []
     if not args.no_curves:
         path = os.path.join(args.outdir, f"{stem}_curves.png")
-        if plot_curves(rows, axes, responses, path, args.target_km):
+        if plot_curves(rows, axes, responses, path, target_km):
             written.append(path)
     if not args.no_heatmaps:
         path = os.path.join(args.outdir, f"{stem}_heatmaps.png")

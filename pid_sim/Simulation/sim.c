@@ -16,7 +16,7 @@
 /* Real-time time constant for the controller's ascent-rate filter.  The IIR
  * coefficient is derived from this and SIM_DT_S so the same filtering is
  * preserved when the timestep changes. */
-#define IIR_FILTER_TAU_S 50.0
+#define IIR_FILTER_TAU_S 60.0
 /* Kaymont/Totex TX 1600 rated ascent rate: 350 m/min = 5.833 m/s */
 #define INITIAL_ASCENT_RATE 5833
 
@@ -189,21 +189,29 @@ static double wind_target_mps = 0.0;
 static double wind_hold_s = 0.0;
 static int plant_initialized = 0;
 
-/* Ascent-rate deadband for the float controller.  The controller stops
- * venting when the filtered ascent rate falls below this value.  It is kept
- * at the original 800 mm/s so the control algorithm is unchanged; with the
- * Gallice drag curve and thermal model, the default valve diameter is
- * calibrated so that 800 gives a float near the setpoint. */
-#define FLOAT_ASCENT_RATE_DEADBAND 800
+/* Float controller.
+ *
+ * Below the target the balloon may keep climbing at up to
+ * FLOAT_ASCENT_RATE_DEADBAND without venting.  Starting FLOAT_TAPER_LEAD_M
+ * below the target, the deadband shrinks linearly over FLOAT_TAPER_M to
+ * FLOAT_ASCENT_RATE_MIN_DEADBAND, so a balloon that is at or above the target
+ * and still climbing is vented instead of drifting upward. */
+#define FLOAT_ASCENT_RATE_DEADBAND 1600
+#define FLOAT_ASCENT_RATE_MIN_DEADBAND 50
+#define FLOAT_TAPER_LEAD_M 200
+#define FLOAT_TAPER_M 500
+/* Altitude error divided by this time gives the desired ascent rate. */
+#define ALTITUDE_CONTROL_TIME_S 1000
+#define VENT_RATE_ERROR_FULL_DUTY_MMS 1200
+#define VENT_RATE_ERROR_MIN_MMS 25
 
 /* Variables used by control system */
 IIRFirstOrder iir;
 int setpoint = 23000 * 1000; // target altitude in meters * 1000
-unsigned int delay =
-    0; // used to delay control system update until current vent is complete
 int altitude_control = 0; // control signal from outer altitude loop
 int ascent_rate_control =
     0; // inner-loop output: open the vent for the current step (0/1)
+static double vent_pulse_accumulator_s = 0.0;
 int prev_altitude = 0;
 int ascent_rate = 0;
 int filtered_ascent_rate =
@@ -211,7 +219,7 @@ int filtered_ascent_rate =
 int altitude = 0;
 
 /* Initializes Control System, accepts a filter parameter used to filter ascent
- * rate from 0-1000 (990 recommended) */
+ * rate from 0-1000 (992 recommended) */
 void ControlSystem_Init(int32_t filter);
 
 /* */
@@ -665,8 +673,8 @@ int main(int argc, char **argv) {
     Rng_Seed((uint64_t)time(NULL));
 
   // -- START of application code in setup --
-  /* Preserve the original roughly 50 s ascent-rate filter at any timestep.
-   * At 0.5 s this gives alpha = 990; the old 1 s loop used 980. */
+  /* Derive the filter coefficient from the time constant and timestep.
+   * 60 s at a 0.5 s step gives alpha = 992. */
   int filter_alpha =
       (int)lround(1000.0 * exp(-SIM_DT_S / IIR_FILTER_TAU_S));
   if (filter_alpha > 999)
@@ -753,6 +761,7 @@ int main(int argc, char **argv) {
 
 void ControlSystem_Init(int32_t filter) {
   IIRFirstOrder_Init(&iir, filter); // force initial ascent rate
+  vent_pulse_accumulator_s = 0.0;
 
   for (int i = 0; i < 3000; i++)
     IIRFirstOrder_Update(&iir, 0);
@@ -766,34 +775,39 @@ int ControlSystem_Update(int altitude, int ascent_rate) {
   if (altitude < 3000 * 1000)
     return 0;
 
-  /* Don't update control if still waiting for previous
-   * vent command to complete
-   */
-  if (delay > 0) {
-    delay--;
-    return 0;
-  }
-
   /* Update position controller */
-  altitude_control = (setpoint - altitude) / 500;
+  altitude_control = (setpoint - altitude) / ALTITUDE_CONTROL_TIME_S;
 
   if (altitude_control < 0)
     altitude_control = 0;
 
-  ascent_rate_control =
-      ((-1) * (altitude_control - filtered_ascent_rate)) / 100;
+  /* Shrink the deadband from its full value to its minimum near the target */
+  int taper_m = (altitude - setpoint) / 1000 + FLOAT_TAPER_LEAD_M;
+  if (taper_m < 0)
+    taper_m = 0;
+  if (taper_m > FLOAT_TAPER_M)
+    taper_m = FLOAT_TAPER_M;
+  int float_deadband =
+      FLOAT_ASCENT_RATE_DEADBAND -
+      (FLOAT_ASCENT_RATE_DEADBAND - FLOAT_ASCENT_RATE_MIN_DEADBAND) * taper_m /
+          FLOAT_TAPER_M;
 
-  if (ascent_rate_control < 0)
+  int rate_error = filtered_ascent_rate - altitude_control;
+  if (filtered_ascent_rate < float_deadband ||
+      rate_error < VENT_RATE_ERROR_MIN_MMS) {
+    vent_pulse_accumulator_s = 0.0;
     ascent_rate_control = 0;
-  if (ascent_rate_control > 0)
+    return ascent_rate_control;
+  }
+
+  double duty_cycle =
+      0.5 * fmin(1.0, (double)rate_error / VENT_RATE_ERROR_FULL_DUTY_MMS);
+  vent_pulse_accumulator_s += duty_cycle * SIM_DT_S;
+  ascent_rate_control = 0;
+  if (vent_pulse_accumulator_s >= SIM_DT_S) {
+    vent_pulse_accumulator_s -= SIM_DT_S;
     ascent_rate_control = 1;
-
-  // if ascent rate is within desired range do not vent
-  if (filtered_ascent_rate < FLOAT_ASCENT_RATE_DEADBAND)
-    ascent_rate_control = 0;
-
-  // delay next controller update by the vent time
-  delay = ascent_rate_control;
+  }
 
   return ascent_rate_control;
 }
