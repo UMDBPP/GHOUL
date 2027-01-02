@@ -1,0 +1,19 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid d9f50af2-ad70-46ff-a9d8-f7824b1b46fa)
+	(paper "A4")
+	(title_block
+		(title "GHOUL Pequeno Flap")
+		(rev "1.0")
+		(comment 1 "Outline from JJK_PequenoFlap_DXF_mm_units.dxf")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
